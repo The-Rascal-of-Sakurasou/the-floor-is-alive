@@ -50,6 +50,7 @@ const body=new THREE.Mesh(new THREE.BoxGeometry(.72,1.05,.62),mat.player);body.p
 const head=new THREE.Mesh(new THREE.SphereGeometry(.32,18,14),mat.player);head.position.y=1.35;head.castShadow=true;player.add(head);
 const visor=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.04),mat.visor);visor.position.set(0,1.38,-.29);player.add(visor);
 const feet=new THREE.Mesh(new THREE.BoxGeometry(.78,.18,.68),mat.visor);feet.position.y=.12;player.add(feet);
+const shieldRing=new THREE.Mesh(new THREE.TorusGeometry(.78,.055,8,36),new THREE.MeshStandardMaterial({color:0x55b9ff,emissive:0x145a9b,emissiveIntensity:.7}));shieldRing.rotation.x=Math.PI/2;shieldRing.position.y=.72;shieldRing.visible=false;player.add(shieldRing);
 
 let runDistance=0,runTime=0,speed=16.5,targetLane=1,velocityY=0,grounded=true;
 let lives=3,coins=0,score=0,combo=0,bestCombo=0,invulnerable=0;
@@ -84,7 +85,7 @@ function configureRow(row,safeStart=false){
  row.tiles.forEach((t)=>t.visible=true);
  row.edges.forEach(e=>e.visible=true);
  row.hazards.forEach(h=>{h.block.visible=false;h.bar.visible=false;h.type='none';});
- row.coinsMeshes.forEach(c=>c.visible=false);
+ row.coinsMeshes.forEach(c=>{c.visible=false;c.position.y=1.0;});
  if(safeStart)return;
  const difficulty=Math.min(.72,runDistance/850);
  const hazardCount=random()<.18+difficulty*.48?2:1;
@@ -141,7 +142,7 @@ function finish(reason){
  if(meters>best){best=meters;localStorage.setItem('floorAliveBest',String(best));bestEl.textContent=best+' m';}
  totalCoins+=coins;localStorage.setItem('floorAliveCoins',String(totalCoins));
  const missionWon=runDistance>=dailyTarget;
- if(missionWon&&!dailyDone){dailyDone=true;localStorage.setItem(dailyKey,'done');}
+ if(missionWon&&!dailyDone){dailyDone=true;localStorage.setItem(dailyKey,'done');dailyGoalEl.textContent='本日の目標：'+dailyTarget+'m 到達　✓ 達成済み';}
  $('#result-distance').textContent=meters+' m';$('#result-score').textContent=score.toLocaleString();
  $('#result-coins').textContent=coins;$('#result-combo').textContent=bestCombo;
  $('#mission-result').textContent=missionWon?'本日の目標達成！ 床は少し悔しそうだ。': '本日の目標：'+dailyTarget+'m（あと'+Math.max(0,dailyTarget-meters)+'m）';
@@ -214,6 +215,7 @@ function update(dt){
   velocityY-=25*dt;player.position.y+=velocityY*dt;
   if(player.position.y<=0){player.position.y=0;velocityY=0;grounded=true;}
   body.rotation.x=grounded?Math.sin(runTime*speed*.55)*.055:-.12;
+  shieldRing.visible=hasShield;shieldRing.rotation.z+=dt*1.8;
   player.rotation.z=THREE.MathUtils.damp(player.rotation.z,(laneX[targetLane]-player.position.x)*-.12,9,dt);
   rows.forEach(row=>{
    row.group.position.z+=speed*dt;
