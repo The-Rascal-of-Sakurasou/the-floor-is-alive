@@ -12,8 +12,8 @@ const startButton = document.querySelector('#start-button');
 const retryButton = document.querySelector('#retry-button');
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x111827);
-scene.fog = new THREE.Fog(0x111827, 18, 82);
+scene.background = new THREE.Color(0xffffff);
+scene.fog = new THREE.Fog(0xffffff, 22, 90);
 const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 130);
 camera.position.set(0, 5.2, 9.5);
 camera.lookAt(0, 0, -12);
@@ -27,23 +27,23 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.25;
 container.appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xb8d8ff, 0x273044, 2.0));
+scene.add(new THREE.HemisphereLight(0xffffff, 0x999999, 2.0));
 const keyLight = new THREE.DirectionalLight(0xffffff, 3.1);
 keyLight.position.set(-5, 12, 7);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(1024,1024);
 scene.add(keyLight);
-const rimLight = new THREE.PointLight(0x65d9cb, 22, 45);
+const rimLight = new THREE.PointLight(0xffffff, 8, 45);
 rimLight.position.set(5,4,-15);
 scene.add(rimLight);
 
 const materials = {
-  floor: new THREE.MeshStandardMaterial({color:0x39475d, roughness:.72, metalness:.12}),
-  floorAlt: new THREE.MeshStandardMaterial({color:0x46566e, roughness:.65, metalness:.1}),
-  edge: new THREE.MeshStandardMaterial({color:0x9de7dc, emissive:0x1d6d64, emissiveIntensity:.7}),
-  obstacle: new THREE.MeshStandardMaterial({color:0xf07862, roughness:.5}),
-  player: new THREE.MeshStandardMaterial({color:0x9de7dc, roughness:.42, metalness:.12}),
-  dark: new THREE.MeshStandardMaterial({color:0x1b2535, roughness:.7})
+  floor: new THREE.MeshStandardMaterial({color:0xd8d8d8, roughness:.9, metalness:0}),
+  floorAlt: new THREE.MeshStandardMaterial({color:0xeeeeee, roughness:.9, metalness:0}),
+  edge: new THREE.MeshStandardMaterial({color:0x777777, roughness:.9}),
+  obstacle: new THREE.MeshStandardMaterial({color:0x333333, roughness:.8}),
+  player: new THREE.MeshStandardMaterial({color:0x111111, roughness:.7, metalness:0}),
+  dark: new THREE.MeshStandardMaterial({color:0x555555, roughness:.8})
 };
 
 const ground = new THREE.Group();
