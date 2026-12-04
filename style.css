@@ -7,28 +7,28 @@ body{background:#fff}
 #game-container canvas{display:block;width:100%;height:100%}
 .hud{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:22px 28px;pointer-events:none;color:#111}
 .brand{font:800 21px Arial,sans-serif;letter-spacing:1px}
-.brand span{color:#555}
+.brand span{color:#159b83}
 .stats{display:flex;gap:26px;text-align:right}
 .stats div{display:grid;gap:3px}
-.stats small,.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:1px;color:#555}
+.stats small,.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:1px;color:#159b83}
 .stats strong{font:700 20px Arial,sans-serif}
 .overlay{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:rgba(255,255,255,.94);color:#111}
 .overlay.hidden{display:none}
 .eyebrow{margin:0 0 14px}
 h1,h2{font:800 clamp(46px,9vw,88px)/.95 Arial,sans-serif;letter-spacing:0;margin:0}
-h1 span{color:#555}
+h1 span{color:#159b83}
 h2{font-size:clamp(48px,8vw,76px)}
 .intro{font-size:15px;color:#333;margin:22px 0 26px}
-.primary-button{border:1px solid #111;border-radius:2px;background:#111;color:#fff;padding:13px 34px;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer;transition:background .12s,color .12s}
-.primary-button:hover{background:#fff;color:#111}
-.primary-button:active{background:#444;color:#fff}
+.primary-button{border:1px solid #111;border-radius:2px;background:#159b83;color:#fff;padding:13px 34px;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer;transition:background .12s,color .12s}
+.primary-button:hover{background:#117d6b;color:#fff}
+.primary-button:active{background:#0d6658;color:#fff}
 .controls{font-size:11px;color:#555;margin-top:24px}
-.dialogue{position:absolute;z-index:3;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(90%,520px);padding:10px 16px;border:1px solid #222;border-radius:2px;background:#fff;color:#111;font-size:13px;text-align:center;transition:opacity .2s}
-.dialogue:before{content:'FLOOR';font:700 9px Arial,sans-serif;letter-spacing:1px;color:#555;margin-right:10px}
-.result{font:800 42px Arial,sans-serif;color:#111;margin:20px 0 4px}
+.dialogue{position:absolute;z-index:3;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(90%,520px);padding:10px 16px;border:1px solid #159b83;border-radius:3px;background:#fff;color:#111;font-size:13px;text-align:center;transition:opacity .2s}
+.dialogue:before{content:'FLOOR';font:700 9px Arial,sans-serif;letter-spacing:1px;color:#159b83;margin-right:10px}
+.result{font:800 42px Arial,sans-serif;color:#159b83;margin:20px 0 4px}
 .floor-line{color:#333;margin:8px 0 24px}
 .mobile-controls{display:none;position:absolute;z-index:3;bottom:18px;left:0;right:0;justify-content:center;gap:12px;pointer-events:none}
-.mobile-controls button{pointer-events:auto;width:54px;height:48px;border:1px solid #111;border-radius:2px;background:#fff;color:#111;font-weight:700;touch-action:none}
+.mobile-controls button{pointer-events:auto;width:54px;height:48px;border:1px solid #159b83;border-radius:3px;background:#fff;color:#159b83;font-weight:700;touch-action:none}
 .mobile-controls #jump-button{width:72px;font-size:11px}
 .corner-note{position:absolute;z-index:2;right:16px;bottom:14px;font:700 9px Arial,sans-serif;letter-spacing:1px;color:#555;pointer-events:none}
 .countdown{position:absolute;z-index:5;top:42%;left:50%;transform:translate(-50%,-50%);font:800 88px Arial,sans-serif;color:#111}
