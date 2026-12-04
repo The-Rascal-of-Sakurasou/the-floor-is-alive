@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const root = process.cwd();
 const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8' };
 const server = http.createServer((req,res)=>{
-  const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  const requested = decodeURIComponent(new URL(req.url,'http://localhost').pathname);\n  const pathname = requested === '/' ? '/index.html' : requested;
   const file = path.resolve(root, '.' + pathname);
   if (!file.startsWith(root + path.sep) && file !== path.join(root,'index.html')) { res.writeHead(403).end(); return; }
   fs.readFile(file,(err,data)=>{
