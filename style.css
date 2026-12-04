@@ -34,3 +34,5 @@ h2{font-size:clamp(48px,8vw,76px)}
 .countdown{position:absolute;z-index:5;top:42%;left:50%;transform:translate(-50%,-50%);font:800 88px Arial,sans-serif;color:#111}
 .countdown.hidden{display:none}
 @media(max-width:700px){.hud{padding:14px}.brand{font-size:17px}.stats{gap:14px}.stats strong{font-size:17px}.dialogue{bottom:88px;font-size:12px}.mobile-controls{display:flex}.corner-note{display:none}.controls{max-width:280px;line-height:2}}
+
+.mode-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.secondary-button{border:1px solid #159b83;border-radius:2px;background:#fff;color:#117d6b;padding:13px 25px;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}.secondary-button:hover{background:#e8f7f3}.versus-help{font-size:11px;color:#555;margin-top:12px}.player-tag{position:absolute;z-index:2;top:82px;left:28px;font-size:12px;font-weight:700;color:#159b83;pointer-events:none}.player-tag.p2{left:auto;right:28px;color:#f07862}.hidden{display:none!important}
