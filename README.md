@@ -1,18 +1,32 @@
 # THE FLOOR IS ALIVE
 
-A surreal 3D endless runner where the floor is alive.
+床に意思と性格がある、少し理不尽な3Dエンドレスランナー。
 
-## Play
-Open the GitHub Pages site after enabling Pages for this repository.
+## プレイ
+GitHub Pages: https://the-rascal-of-sakurasou.github.io/the-floor-is-alive/
 
-## Controls
-- **Left / Right** or **A / D**: change lanes
-- **Space** or **Up**: jump
-- On mobile: use the on-screen buttons
+## モード
+- **ひとりで挑戦**：床の妨害を避けながら、できるだけ遠くまで進むモード
+- **2人で対戦**：同じコースを2人で走り、生き残ったプレイヤーが勝利するローカル対戦（同じ端末・キーボード）
 
-## Technology
-- Three.js (loaded from jsDelivr)
+## 操作
+- ひとり：← / → または A / D で移動、Space / ↑ / W でジャンプ
+- 2人対戦：P1 は A / D / W、P2 は ← / → / ↑ または Space
+- モバイル：画面下の操作ボタン（現在はP1操作）
+
+## 現在の機能
+- 3レーンの3Dランナー、ジャンプ、障害物、床の欠落
+- 距離・自己ベストの保存
+- プレイ中の床のセリフ、時間経過による妨害強化
+- 左右操作の反転イベント
+- プレイヤーの通りやすいレーンを記録し、床の妨害傾向に反映
+- 初回プレイ・100m到達・対戦勝利の実績記録
+- PC・スマートフォン向け表示
+
+## 技術
+- Three.js（jsDelivr）
 - HTML / CSS / JavaScript
-- LocalStorage for the personal best score
+- LocalStorage（自己ベスト・プレイ傾向・実績）
 
-The game is a static website and does not require a server or database.
+## 今後の開発
+オンライン対戦、ランキング、ミッション画面、床の性格・妨害パターンの拡張を予定。
