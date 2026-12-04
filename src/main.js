@@ -81,6 +81,8 @@ function makeRow(z){
   configureRow(row,true);
   return row;
 }
+let runDistance = 0;
+
 function configureRow(row,initial=false){
   row.tiles.forEach((mesh)=>mesh.visible=true);
   row.obstacles.forEach((mesh)=>mesh.visible=false);
@@ -138,7 +140,7 @@ const quotes = [
   '「あれ、今のは手加減。」','「まだ帰らないの？」'
 ];
 const gameOverQuotes = ['「いい運動になった？」','「床の勝ち。異論は認めません。」','「また来てね。来なくてもいいけど。」','「今のは床のせいじゃないよね？」'];
-let state='ready', runDistance=0, speed=17, targetLane=1, velocityY=0, grounded=true;
+let state='ready', speed=17, targetLane=1, velocityY=0, grounded=true;
 let lastTime=0, quoteTimer=0, runTime=0, floorMood=0, reverseUntil=0;
 let best=Number(localStorage.getItem('floorAliveBest')||0);
 bestEl.textContent=best+' m';
