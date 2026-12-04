@@ -1,37 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
-:root{color-scheme:dark;font-family:'Noto Sans JP',sans-serif;background:#10131b;color:#fff}
+:root{color-scheme:light;font-family:Arial,"Noto Sans JP",sans-serif;background:#fff;color:#111}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{background:#10131b}
-#game-shell{position:relative;width:100%;height:100%;min-height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#30384b 0%,#151a26 58%,#0c0f16 100%)}
+body{background:#fff}
+#game-shell{position:relative;width:100%;height:100%;min-height:480px;overflow:hidden;background:#fff}
 #game-container{position:absolute;inset:0}
 #game-container canvas{display:block;width:100%;height:100%}
-.hud{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:24px 32px;pointer-events:none}
-.brand{font:900 25px 'Barlow Condensed',sans-serif;letter-spacing:2px}
-.brand span{color:#9de7dc}
-.stats{display:flex;gap:28px;text-align:right}
-.stats div{display:grid;gap:2px}
-.stats small,.eyebrow{font:700 10px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#9de7dc}
-.stats strong{font:700 22px 'Barlow Condensed',sans-serif}
-.overlay{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(90deg,rgba(9,12,19,.76),rgba(9,12,19,.34),rgba(9,12,19,.76))}
+.hud{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:22px 28px;pointer-events:none;color:#111}
+.brand{font:800 21px Arial,sans-serif;letter-spacing:1px}
+.brand span{color:#555}
+.stats{display:flex;gap:26px;text-align:right}
+.stats div{display:grid;gap:3px}
+.stats small,.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:1px;color:#555}
+.stats strong{font:700 20px Arial,sans-serif}
+.overlay{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:rgba(255,255,255,.94);color:#111}
 .overlay.hidden{display:none}
 .eyebrow{margin:0 0 14px}
-h1,h2{font:900 clamp(54px,10vw,106px)/.83 'Barlow Condensed',sans-serif;letter-spacing:1px;margin:0;text-shadow:0 8px 30px #0008}
-h1 span{color:#9de7dc}
-h2{font-size:clamp(54px,9vw,88px)}
-.intro{font-size:15px;color:#d4d9e5;margin:24px 0 28px}
-.primary-button{border:0;border-radius:4px;background:#9de7dc;color:#101923;padding:14px 38px;font:900 16px 'Noto Sans JP',sans-serif;cursor:pointer;box-shadow:0 6px 0 #5caaa0;transition:transform .12s,box-shadow .12s}
-.primary-button:hover{transform:translateY(-2px);box-shadow:0 8px 0 #5caaa0}
-.primary-button:active{transform:translateY(3px);box-shadow:0 2px 0 #5caaa0}
-.controls{font-size:11px;color:#aeb7c8;margin-top:26px}
-.dialogue{position:absolute;z-index:3;left:50%;bottom:100px;transform:translateX(-50%);max-width:min(90%,520px);padding:11px 20px;border:1px solid #9de7dc66;border-radius:5px;background:#101923dd;color:#fff;font-size:13px;text-align:center;box-shadow:0 8px 28px #0005;transition:opacity .2s}
-.dialogue:before{content:'FLOOR';font:700 9px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#9de7dc;margin-right:12px}
-.result{font:800 48px 'Barlow Condensed',sans-serif;color:#9de7dc;margin:22px 0 4px}
-.floor-line{color:#d4d9e5;margin:8px 0 26px}
-.mobile-controls{display:none;position:absolute;z-index:3;bottom:22px;left:0;right:0;justify-content:center;gap:18px;pointer-events:none}
-.mobile-controls button{pointer-events:auto;width:58px;height:52px;border:1px solid #9de7dc88;border-radius:8px;background:#101923bb;color:#fff;font-weight:900;touch-action:none}
-.mobile-controls #jump-button{width:76px;color:#9de7dc;font-size:12px}
-.corner-note{position:absolute;z-index:2;right:18px;bottom:18px;font:700 9px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#ffffff55;pointer-events:none}
-.countdown{position:absolute;z-index:5;top:42%;left:50%;transform:translate(-50%,-50%);font:900 100px 'Barlow Condensed',sans-serif;text-shadow:0 5px 25px #000}
+h1,h2{font:800 clamp(46px,9vw,88px)/.95 Arial,sans-serif;letter-spacing:0;margin:0}
+h1 span{color:#555}
+h2{font-size:clamp(48px,8vw,76px)}
+.intro{font-size:15px;color:#333;margin:22px 0 26px}
+.primary-button{border:1px solid #111;border-radius:2px;background:#111;color:#fff;padding:13px 34px;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer;transition:background .12s,color .12s}
+.primary-button:hover{background:#fff;color:#111}
+.primary-button:active{background:#444;color:#fff}
+.controls{font-size:11px;color:#555;margin-top:24px}
+.dialogue{position:absolute;z-index:3;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(90%,520px);padding:10px 16px;border:1px solid #222;border-radius:2px;background:#fff;color:#111;font-size:13px;text-align:center;transition:opacity .2s}
+.dialogue:before{content:'FLOOR';font:700 9px Arial,sans-serif;letter-spacing:1px;color:#555;margin-right:10px}
+.result{font:800 42px Arial,sans-serif;color:#111;margin:20px 0 4px}
+.floor-line{color:#333;margin:8px 0 24px}
+.mobile-controls{display:none;position:absolute;z-index:3;bottom:18px;left:0;right:0;justify-content:center;gap:12px;pointer-events:none}
+.mobile-controls button{pointer-events:auto;width:54px;height:48px;border:1px solid #111;border-radius:2px;background:#fff;color:#111;font-weight:700;touch-action:none}
+.mobile-controls #jump-button{width:72px;font-size:11px}
+.corner-note{position:absolute;z-index:2;right:16px;bottom:14px;font:700 9px Arial,sans-serif;letter-spacing:1px;color:#555;pointer-events:none}
+.countdown{position:absolute;z-index:5;top:42%;left:50%;transform:translate(-50%,-50%);font:800 88px Arial,sans-serif;color:#111}
 .countdown.hidden{display:none}
-@media(max-width:700px){.hud{padding:16px}.brand{font-size:20px}.stats{gap:15px}.stats strong{font-size:18px}.dialogue{bottom:100px;font-size:12px}.mobile-controls{display:flex}.corner-note{display:none}.controls{max-width:280px;line-height:2}}
+@media(max-width:700px){.hud{padding:14px}.brand{font-size:17px}.stats{gap:14px}.stats strong{font-size:17px}.dialogue{bottom:88px;font-size:12px}.mobile-controls{display:flex}.corner-note{display:none}.controls{max-width:280px;line-height:2}}
