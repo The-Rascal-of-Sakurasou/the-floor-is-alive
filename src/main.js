@@ -92,6 +92,9 @@ function configureRow(row,safeStart=false){
  const difficulty=Math.min(.72,runDistance/850);
  const hazardCount=random()<.18+difficulty*.48?2:1;
  const lanes=[0,1,2].sort(()=>random()-.5);
+ const memoryTotal=laneMemory.reduce((a,b)=>a+b,0);
+ const favoriteLane=laneMemory.indexOf(Math.max(...laneMemory));
+ if(memoryTotal>12&&random()<Math.min(.58,.18+laneMemory[favoriteLane]/memoryTotal*.55)){lanes.splice(lanes.indexOf(favoriteLane),1);lanes.unshift(favoriteLane);}
  const chosen=lanes.slice(0,hazardCount);
  chosen.forEach((lane,index)=>{
   const h=row.hazards[lane];
@@ -140,7 +143,9 @@ function pause(){if(state!=='playing')return;state='paused';pauseScreen.classLis
 function resume(){if(state!=='paused')return;state='playing';pauseScreen.classList.add('hidden');}
 function finish(reason){
  if(state!=='playing')return;state='over';
- const meters=Math.floor(runDistance);\n for(let i=0;i<3;i++)laneMemory[i]+=laneRun[i];\n localStorage.setItem('floorAliveLaneMemory',JSON.stringify(laneMemory));
+ const meters=Math.floor(runDistance);
+ for(let i=0;i<3;i++)laneMemory[i]+=laneRun[i];
+ localStorage.setItem('floorAliveLaneMemory',JSON.stringify(laneMemory));
  if(meters>best){best=meters;localStorage.setItem('floorAliveBest',String(best));bestEl.textContent=best+' m';}
  totalCoins+=coins;localStorage.setItem('floorAliveCoins',String(totalCoins));
  const missionWon=runDistance>=dailyTarget;
