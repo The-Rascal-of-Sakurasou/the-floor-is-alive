@@ -89,7 +89,8 @@ function configureRow(row,initial=false){
   row.obstacles.forEach((mesh)=>mesh.visible=false);
   const difficulty = Math.min(0.42, runDistance/650);
   if(!initial && Math.random()<.16+difficulty*.35){
-    const gapLane = Math.floor(Math.random()*3);
+    const favoriteLane=laneMemory.indexOf(Math.max(...laneMemory));
+    const gapLane = Math.random()<(Math.min(.62,Math.max(...laneMemory)/(laneMemory.reduce((a,b)=>a+b,0)||1)+.18))?favoriteLane:Math.floor(Math.random()*3);
     row.tiles[gapLane*2].visible=false;
     row.tiles[gapLane*2+1].visible=false;
   }
@@ -186,6 +187,13 @@ function endGame(reason){
   const score=Math.floor(runDistance);
   if(score>best){best=score;localStorage.setItem('floorAliveBest',String(best));bestEl.textContent=best+' m';}
   localStorage.setItem('floorAliveLaneMemory',JSON.stringify(laneMemory));
+  const achievements=JSON.parse(localStorage.getItem('floorAliveAchievements')||'[]');
+  if(runs===1&&!achievements.includes('first-run'))achievements.push('first-run');
+  if(score>=100&&!achievements.includes('100m'))achievements.push('100m');
+  if(gameMode==='versus'&&((p1Alive&&!p2Alive)||(!p1Alive&&p2Alive))&&!achievements.includes('versus-win'))achievements.push('versus-win');
+  localStorage.setItem('floorAliveAchievements',JSON.stringify(achievements));
+  const missionTarget=120+(runs%3)*40;
+  if(score>=missionTarget)reason=(reason||'')+'　【本日の目標 '+missionTarget+'m 達成】';
   jumpMemory+=Math.max(0,Math.round(runTime/8));localStorage.setItem('floorAliveJumpMemory',String(jumpMemory));
   resultDistance.textContent=score+' m';
   finalLine.textContent=(gameMode==='versus'?(p1Alive?'P1の勝利！':'P2の勝利！')+'　':'')+(reason || gameOverQuotes[Math.floor(Math.random()*gameOverQuotes.length)]);
