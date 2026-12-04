@@ -62,7 +62,7 @@ function collect(x,y){coins++;runCoins++;score+=60+Math.min(combo,15)*5;particle
 function resolve(row){
  if(row.done)return;row.done=true;
  const danger=row.items.find(o=>o.lane===lane&&['hole','crate','bar'].includes(o.type));
- if(danger){if(danger.type==='hole'&&jumpY<.42)damage('「そこ、床がないって言ったっけ？」');else if(danger.type==='crate')damage('「正面から来るとは思わなかった？」');else if(danger.type==='bar'&&jumpY>1.05)damage('「高く飛びすぎ。頭上も見てね。」');else{combo++;bestCombo=Math.max(bestCombo,combo);score+=18+Math.min(combo,20)*3;}}
+ if(danger){if(danger.type==='hole'&&jumpY<.42)damage('「そこ、床がないって言ったっけ？」');else if(danger.type==='crate')damage('「正面から来るとは思わなかった？」');else if(danger.type==='bar'&&jumpY<.55)damage('「低いバー！ ジャンプしないと。」');else{combo++;bestCombo=Math.max(bestCombo,combo);score+=18+Math.min(combo,20)*3;}}
  else{combo++;bestCombo=Math.max(bestCombo,combo);score+=18+Math.min(combo,20)*3;}
  if(combo&&combo%5===0)say('「'+combo+'連続成功。調子に乗ってるね。」');
  const coin=row.items.find(o=>o.lane===lane&&o.type==='coin');
