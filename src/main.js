@@ -84,30 +84,30 @@ function tick(dt){
 function poly(points,fill,stroke){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}}
 function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
 function draw(){
- ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#05070b';ctx.fillRect(0,0,W,H);
  const horizon=H*.24,base=H*.94,center=W*.5,roadTop=W*.105,roadBottom=Math.min(W*.43,H*.68);
  // distant scenery and horizon
- ctx.fillStyle='#f3f7f6';ctx.fillRect(0,horizon,W,base-horizon);
- for(let i=0;i<12;i++){let x=(i*137+((distance*2)%137))%W;ctx.fillStyle=i%2?'#dfeae7':'#e8efed';ctx.fillRect(x,horizon-30,3,30);}
+ ctx.fillStyle='#080d15';ctx.fillRect(0,horizon,W,base-horizon);
+ for(let i=0;i<12;i++){let x=(i*137+((distance*2)%137))%W;ctx.fillStyle=i%2?'#12283a':'#0d1d2b';ctx.fillRect(x,horizon-30,3,30);}
  // track silhouette
- poly([[center-roadTop,horizon],[center+roadTop,horizon],[center+roadBottom,base],[center-roadBottom,base]],'#34465c');
+ poly([[center-roadTop,horizon],[center+roadTop,horizon],[center+roadBottom,base],[center-roadBottom,base]],'#101c2b');
  // track shoulders
  poly([[center-roadTop-5,horizon],[center-roadTop,horizon],[center-roadBottom,base],[center-roadBottom-12,base]],'#9edfd2');
  poly([[center+roadTop,horizon],[center+roadTop+5,horizon],[center+roadBottom+12,base],[center+roadBottom,base]],'#9edfd2');
  // lane dividers dashed, perspective
  for(let laneN=1;laneN<=2;laneN++){const t=laneN/3,xTop=center-roadTop+roadTop*2*t,xBot=center-roadBottom+roadBottom*2*t;for(let k=0;k<12;k++){const p=(k/12+((distance*.018)%1))%1;const y=horizon+(base-horizon)*p*p;const x=xTop+(xBot-xTop)*p;const ww=1+p*3;ctx.fillStyle='#8e9baa';ctx.fillRect(x-ww/2,y,ww,Math.max(2,p*13));}}
  // speed lines
- for(let i=0;i<18;i++){const p=((i/18+distance*.013)%1);const y=horizon+(base-horizon)*p*p;ctx.strokeStyle='#d6e3e0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(center-roadBottom*(.8+p*.2),y);ctx.lineTo(center-roadBottom*(.8+p*.2)-12*p,y+4+p*8);ctx.stroke();}
+ for(let i=0;i<18;i++){const p=((i/18+distance*.013)%1);const y=horizon+(base-horizon)*p*p;ctx.strokeStyle='#1a4260';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(center-roadBottom*(.8+p*.2),y);ctx.lineTo(center-roadBottom*(.8+p*.2)-12*p,y+4+p*8);ctx.stroke();}
  // objects rows
  rows.forEach(row=>{if(row.z< -2||row.z>42)return;const p=1/(1+row.z*.095),y=horizon+(base-horizon)*p,scale=.18+p*.9;row.items.forEach(o=>{const x=center+laneX[o.lane]*roadBottom*.66*p;const s=scale;
   if(o.type==='hole'){ctx.fillStyle='#182435';ctx.beginPath();ctx.ellipse(x,y+4*s,22*s,8*s,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#8fe0d3';ctx.lineWidth=2*s;ctx.stroke();}
-  if(o.type==='crate'){rounded(x-14*s,y-27*s,28*s,29*s,4*s,'#ee7862');ctx.strokeStyle='#9d423d';ctx.lineWidth=2*s;ctx.strokeRect(x-9*s,y-21*s,18*s,17*s);}
+  if(o.type==='crate'){rounded(x-14*s,y-27*s,28*s,29*s,4*s,'#ee7862');ctx.strokeStyle='#a3443a';ctx.lineWidth=2*s;ctx.strokeRect(x-9*s,y-21*s,18*s,17*s);}
   if(o.type==='bar'){ctx.fillStyle='#d69b2f';ctx.fillRect(x-22*s,y-19*s,44*s,6*s);ctx.fillStyle='#f4c75d';ctx.fillRect(x-22*s,y-22*s,44*s,3*s);}
   if(o.type==='coin'){ctx.fillStyle='#d99c23';ctx.beginPath();ctx.arc(x,y-18*s,7*s,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe18a';ctx.beginPath();ctx.arc(x,y-18*s,4*s,0,Math.PI*2);ctx.fill();}
  });});
  // player shadow and runner
  const px=center+playerX*roadBottom*.66,py=base-H*.075-jumpY*H*.075,ps=Math.min(1.5,W/600);
- ctx.fillStyle='#17212e25';ctx.beginPath();ctx.ellipse(px,base-H*.05,20*ps,7*ps,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(px,base-H*.05,20*ps,7*ps,0,0,Math.PI*2);ctx.fill();
  if(invuln<=0||Math.floor(invuln*12)%2===0){
   ctx.save();ctx.translate(px,py);ctx.scale(ps,ps);
   if(shield){ctx.strokeStyle='#56aef2';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-14,31,0,Math.PI*2);ctx.stroke();}
