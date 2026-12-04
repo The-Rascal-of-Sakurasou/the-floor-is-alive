@@ -52,6 +52,8 @@ const visor=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.04),mat.visor);visor.p
 const feet=new THREE.Mesh(new THREE.BoxGeometry(.78,.18,.68),mat.visor);feet.position.y=.12;player.add(feet);
 const shieldRing=new THREE.Mesh(new THREE.TorusGeometry(.78,.055,8,36),new THREE.MeshStandardMaterial({color:0x55b9ff,emissive:0x145a9b,emissiveIntensity:.7}));shieldRing.rotation.x=Math.PI/2;shieldRing.position.y=.72;shieldRing.visible=false;player.add(shieldRing);
 
+const laneMemory=JSON.parse(localStorage.getItem('floorAliveLaneMemory')||'[0,0,0]');
+let laneRun=[0,0,0];
 let runDistance=0,runTime=0,speed=16.5,targetLane=1,velocityY=0,grounded=true;
 let lives=3,coins=0,score=0,combo=0,bestCombo=0,invulnerable=0;
 let state='ready',quoteTimer=0,eventTimer=9,reverseUntil=0,shake=0,runSeed=0;
@@ -125,7 +127,7 @@ function hud(){
  heartsEl.textContent='♥ '.repeat(lives).trim()||'—';coinsEl.textContent=coins;comboEl.textContent='x'+combo;
 }
 function resetRun(){
- resetRandom();runDistance=0;runTime=0;speed=16.5;targetLane=1;velocityY=0;grounded=true;
+ resetRandom();laneRun=[0,0,0];runDistance=0;runTime=0;speed=16.5;targetLane=1;velocityY=0;grounded=true;
  lives=3;coins=0;score=0;combo=0;bestCombo=0;invulnerable=0;collectedThisRun=0;nearMisses=0;rowsPassed=0;hasShield=false;
  quoteTimer=2.8;eventTimer=10;reverseUntil=0;shake=0;
  player.position.set(0,0,0);player.visible=true;
@@ -138,7 +140,7 @@ function pause(){if(state!=='playing')return;state='paused';pauseScreen.classLis
 function resume(){if(state!=='paused')return;state='playing';pauseScreen.classList.add('hidden');}
 function finish(reason){
  if(state!=='playing')return;state='over';
- const meters=Math.floor(runDistance);
+ const meters=Math.floor(runDistance);\n for(let i=0;i<3;i++)laneMemory[i]+=laneRun[i];\n localStorage.setItem('floorAliveLaneMemory',JSON.stringify(laneMemory));
  if(meters>best){best=meters;localStorage.setItem('floorAliveBest',String(best));bestEl.textContent=best+' m';}
  totalCoins+=coins;localStorage.setItem('floorAliveCoins',String(totalCoins));
  const missionWon=runDistance>=dailyTarget;
@@ -207,7 +209,7 @@ function processRow(row){
 }
 function update(dt){
  if(state==='playing'){
-  runTime+=dt;speed=Math.min(28,16.5+runTime*.19+Math.max(0,runDistance-300)*.002);
+  runTime+=dt;laneRun[targetLane]+=dt;speed=Math.min(28,16.5+runTime*.19+Math.max(0,runDistance-300)*.002);
   runDistance+=speed*dt*.72;score+=Math.floor(speed*dt*.72);
   if(invulnerable>0){invulnerable=Math.max(0,invulnerable-dt);player.visible=Math.floor(invulnerable*12)%2===0;}
   else player.visible=true;
