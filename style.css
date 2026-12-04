@@ -1,55 +1,33 @@
-:root{color-scheme:light;font-family:Arial,"Noto Sans JP",sans-serif;background:#fff;color:#111}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{background:#fff}
-#game-shell{position:relative;width:100%;height:100%;min-height:480px;overflow:hidden;background:#fff}
-#game-container{position:absolute;inset:0}
-#game-container canvas{display:block;width:100%;height:100%}
-.hud{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:20px 28px;pointer-events:none;color:#111}
-.brand{font:800 20px Arial,sans-serif;letter-spacing:1px}
-.brand span{color:#159b83}
-.stats{display:flex;gap:22px;text-align:right}
-.stats div,.run-stat{display:grid;gap:3px}
-.stats small,.run-stat small,.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:1px;color:#159b83}
-.stats strong{font:700 19px Arial,sans-serif}
-.run-hud{position:absolute;z-index:3;top:76px;left:28px;right:28px;display:flex;align-items:center;gap:22px;pointer-events:none}
-.run-stat strong{font-size:16px}
-#hearts{color:#e65f65;letter-spacing:3px}
-#coins{color:#c28b13}
-#combo{color:#159b83}
-.pause-button{margin-left:auto;pointer-events:auto;border:1px solid #159b83;background:#fff;color:#117d6b;padding:7px 12px;border-radius:2px;font-size:11px;cursor:pointer}
-.overlay{position:absolute;z-index:5;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:rgba(255,255,255,.94);color:#111}
-.overlay.hidden,.hidden{display:none!important}
-.eyebrow{margin:0 0 14px}
-h1,h2{font:800 clamp(46px,9vw,88px)/.95 Arial,sans-serif;letter-spacing:0;margin:0}
-h1 span{color:#159b83}
-h2{font-size:clamp(48px,8vw,76px)}
-.intro{font-size:15px;color:#333;margin:18px 0 20px}
-.daily-goal{margin:0 0 20px;padding:9px 15px;border-left:3px solid #159b83;background:#f3faf8;font-size:13px}
-.primary-button{border:1px solid #111;border-radius:2px;background:#159b83;color:#fff;padding:13px 34px;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer;transition:background .12s}
-.primary-button:hover{background:#117d6b}
-.controls{font-size:11px;color:#555;margin:22px 0 8px}
-.howto{font-size:11px;line-height:1.8;color:#555;max-width:480px;margin:0}
-.dialogue{position:absolute;z-index:3;left:50%;bottom:88px;transform:translateX(-50%);max-width:min(90%,540px);padding:10px 16px;border:1px solid #159b83;border-radius:3px;background:#fff;color:#111;font-size:13px;text-align:center;white-space:normal;pointer-events:none}
-.dialogue:before{content:'FLOOR';font:700 9px Arial,sans-serif;letter-spacing:1px;color:#159b83;margin-right:10px}
-.warning{position:absolute;z-index:3;top:122px;left:50%;transform:translateX(-50%);padding:9px 15px;background:#fff4df;border:1px solid #e3a53b;color:#8a5700;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}
-.result{font:800 42px Arial,sans-serif;color:#159b83;margin:14px 0}
-.result-grid{display:flex;gap:28px;margin:4px 0 12px}
-.result-grid div{display:grid;gap:4px}
-.result-grid small{font-size:9px;color:#159b83;letter-spacing:1px}
-.result-grid strong{font-size:22px}
-.mission-result{font-size:12px;color:#117d6b;margin:4px 0}
-.floor-line{color:#333;margin:8px 0 20px}
-.text-button{border:0;background:transparent;color:#555;text-decoration:underline;margin-top:12px;padding:8px;cursor:pointer}
-.mobile-controls{display:none;position:absolute;z-index:4;bottom:15px;left:0;right:0;justify-content:center;gap:12px;pointer-events:none}
-.mobile-controls button{pointer-events:auto;width:58px;height:50px;border:1px solid #159b83;border-radius:3px;background:#fff;color:#159b83;font-weight:700;touch-action:none}
-.mobile-controls #jump-button{width:82px;font-size:11px;background:#e9f7f3}
-.corner-note{position:absolute;z-index:2;right:16px;bottom:12px;font:700 9px Arial,sans-serif;letter-spacing:1px;color:#555;pointer-events:none}
-@media(max-width:700px){
- .hud{padding:12px}.brand{font-size:15px}.stats{gap:10px}.stats small{font-size:8px}.stats strong{font-size:14px}
- .run-hud{top:60px;left:12px;right:12px;gap:12px}.run-stat small{font-size:8px}.run-stat strong{font-size:13px}
- .pause-button{padding:6px 8px;font-size:10px}.dialogue{bottom:80px;font-size:12px;max-width:94%}
- .mobile-controls{display:flex}.corner-note{display:none}.controls{max-width:310px;line-height:2}
- .warning{top:100px;font-size:11px}.result-grid{gap:18px}
-}
-@media(max-height:620px){.overlay{padding:14px}.eyebrow{margin-bottom:8px}h1{font-size:48px}.intro{margin:10px 0}.daily-goal{margin-bottom:10px}.controls{margin:12px 0 5px}}
+:root{font-family:Arial,"Noto Sans JP",sans-serif;color:#17212e;background:#fff;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#fff}
+#game-shell{position:relative;width:100%;height:100%;min-height:480px;background:#fff;overflow:hidden}
+#game-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.topbar{position:absolute;z-index:2;top:0;left:0;right:0;padding:18px 26px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.logo{font-size:19px;font-weight:900;letter-spacing:1.3px}.logo b{color:#159b83}
+.top-stats{display:flex;gap:23px;text-align:right}.top-stats div,.hud-chip{display:flex;flex-direction:column;gap:3px}.top-stats small,.hud-chip small{font-size:9px;letter-spacing:1.3px;color:#6d7886;font-weight:800}.top-stats strong{font-size:18px}
+.game-hud{position:absolute;z-index:3;top:72px;left:26px;right:26px;display:flex;align-items:center;gap:18px;pointer-events:none}
+.hud-chip{padding:8px 11px;background:#fff;border:1px solid #e4e9ed;border-radius:5px;min-width:66px;box-shadow:0 2px 8px #17212e0a}.hud-chip strong{font-size:14px}.hud-chip:first-child strong{color:#e35c68;letter-spacing:2px}.hud-chip:nth-child(2) strong{color:#b98512}.hud-chip:nth-child(3) strong{color:#159b83}
+.small-button{margin-left:auto;pointer-events:auto;border:1px solid #d5dce2;background:#fff;border-radius:5px;padding:9px 13px;color:#17212e;font-weight:800;cursor:pointer}
+.screen{position:absolute;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.96);padding:22px;text-align:center}
+.screen[hidden],.game-hud [hidden],.event-banner[hidden],.fatal-error[hidden]{display:none}
+.screen-inner{width:min(100%,520px);display:flex;flex-direction:column;align-items:center}.screen-inner.compact{width:min(100%,450px)}
+.kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:#159b83;margin:0 0 16px}
+h1{font-size:clamp(48px,9vw,86px);line-height:.88;letter-spacing:-3px;margin:0;font-weight:950;color:#17212e}h1 span{color:#159b83}
+h2{font-size:clamp(48px,8vw,72px);line-height:1;margin:0;font-weight:950;letter-spacing:-2px}
+.lead{font-size:15px;color:#485462;margin:19px 0 21px}
+.daily-card{width:min(100%,330px);display:grid;gap:5px;text-align:left;padding:13px 16px;border:1px solid #dce8e4;border-left:4px solid #159b83;background:#f7fbf9;border-radius:4px;margin-bottom:18px}
+.daily-card span{font-size:10px;color:#5c6b68;font-weight:700}.daily-card strong{font-size:20px;color:#117d6b}.daily-card small{font-size:10px;color:#687570}
+.main-button{min-width:220px;border:0;border-radius:4px;background:#159b83;color:#fff;padding:15px 22px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #0c725f;transition:transform .1s,background .1s}
+.main-button span{float:right}.main-button:hover{background:#117d6b;transform:translateY(-1px)}.main-button:active{transform:translateY(3px);box-shadow:0 1px 0 #0c725f}
+.key-guide{font-size:11px;color:#4d5966;margin:23px 0 7px}.sub-guide{font-size:10px;color:#84909a;margin:0}
+.plain-button{border:0;background:transparent;text-decoration:underline;color:#6c7782;padding:13px;cursor:pointer}
+.big-result{font-size:43px;color:#159b83;margin:13px 0}.result-stats{display:flex;gap:30px;margin:5px 0 12px}.result-stats div{display:grid;gap:4px}.result-stats small{font-size:9px;letter-spacing:1px;color:#75808b}.result-stats b{font-size:21px}.mission-result{font-size:12px;color:#117d6b;margin:6px 0}.floor-final{font-size:13px;margin:9px 0 18px;color:#485462}
+.dialogue{position:absolute;z-index:3;left:50%;bottom:29px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;max-width:min(90%,560px);padding:11px 17px;border:1px solid #d7e4e0;border-radius:5px;background:#fff;box-shadow:0 5px 20px #17212e12;font-size:12px;white-space:nowrap}
+.dialogue b{font-size:9px;letter-spacing:1px;color:#159b83}.dialogue span{overflow:hidden;text-overflow:ellipsis}
+.event-banner{position:absolute;z-index:4;top:128px;left:50%;transform:translateX(-50%);padding:10px 16px;background:#fff3d9;border:1px solid #e8c477;border-radius:4px;color:#825c15;font-size:12px;font-weight:800;white-space:nowrap}
+.touch-controls{display:none;position:absolute;z-index:4;bottom:84px;left:0;right:0;justify-content:center;gap:12px;pointer-events:none}
+.touch-controls button{pointer-events:auto;width:58px;height:48px;border:1px solid #159b83;border-radius:5px;background:#fff;color:#117d6b;font-size:19px;font-weight:900;touch-action:none}
+.touch-controls #jump-button{width:88px;background:#159b83;color:#fff;font-size:11px;letter-spacing:1px}
+.fatal-error{position:absolute;z-index:10;bottom:10px;left:10px;right:10px;padding:12px;background:#fff0f0;border:1px solid #d77;color:#a22;text-align:center;font-size:12px}
+@media(max-width:650px){.topbar{padding:12px}.logo{font-size:14px}.top-stats{gap:10px}.top-stats small{font-size:7px}.top-stats strong{font-size:14px}.game-hud{top:56px;left:10px;right:10px;gap:7px}.hud-chip{padding:6px 8px;min-width:0}.hud-chip small{font-size:7px}.hud-chip strong{font-size:12px}.small-button{padding:7px 9px}.touch-controls{display:flex}.dialogue{bottom:18px;font-size:11px;max-width:94%;white-space:normal}.event-banner{top:104px;font-size:10px}.key-guide{max-width:300px;line-height:1.8}}
+@media(max-height:600px){.screen{padding:10px}.kicker{margin-bottom:8px}h1{font-size:48px}.lead{margin:9px 0 12px}.daily-card{padding:8px 12px;margin-bottom:11px}.key-guide{margin:12px 0 4px}.dialogue{bottom:12px}}
