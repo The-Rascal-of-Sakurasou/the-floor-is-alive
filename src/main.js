@@ -10,6 +10,7 @@ const resultDistance = document.querySelector('#result-distance');
 const finalLine = document.querySelector('#floor-final-line');
 const startButton = document.querySelector('#start-button');
 const retryButton = document.querySelector('#retry-button');
+const versusButton = document.querySelector('#versus-button');
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xffffff);
@@ -116,8 +117,19 @@ player.add(head);
 const visor = new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.04),materials.dark);
 visor.position.set(0,1.45,-.29);
 player.add(visor);
-player.position.set(0,0,0);
+player.position.set(0,0,0); player2.position.set(0,0,1.35);
 scene.add(player);
+
+const player2 = new THREE.Group();
+const p2Body = new THREE.Mesh(new THREE.BoxGeometry(.72,1.12,.62),new THREE.MeshStandardMaterial({color:0xf07862,roughness:.42}));
+p2Body.position.y=.65; p2Body.castShadow=true; player2.add(p2Body);
+const p2Head = new THREE.Mesh(new THREE.SphereGeometry(.32,18,14),p2Body.material);
+p2Head.position.y=1.42; p2Head.castShadow=true; player2.add(p2Head);
+const p2Visor = new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.04),materials.dark);
+p2Visor.position.set(0,1.45,-.29); player2.add(p2Visor);
+player2.position.set(0,0,1.35); player2.visible=false; scene.add(player2);
+const p1Tag=document.createElement('div'); p1Tag.className='player-tag hidden'; p1Tag.textContent='P1'; container.parentElement.appendChild(p1Tag);
+const p2Tag=document.createElement('div'); p2Tag.className='player-tag p2 hidden'; p2Tag.textContent='P2'; container.parentElement.appendChild(p2Tag);
 
 const sideLights = [];
 for(let i=0;i<22;i++){
@@ -141,6 +153,9 @@ const quotes = [
 ];
 const gameOverQuotes = ['「いい運動になった？」','「床の勝ち。異論は認めません。」','「また来てね。来なくてもいいけど。」','「今のは床のせいじゃないよね？」'];
 let state='ready', speed=17, targetLane=1, velocityY=0, grounded=true;
+let gameMode='solo', p2Lane=1, p2VelocityY=0, p2Grounded=true, p1Alive=true, p2Alive=true;
+let laneMemory=JSON.parse(localStorage.getItem('floorAliveLaneMemory')||'[0,0,0]');
+let jumpMemory=Number(localStorage.getItem('floorAliveJumpMemory')||0), runs=Number(localStorage.getItem('floorAliveRuns')||0), nearMisses=0, combo=0, floorEventTimer=8, floorEvent='';
 let lastTime=0, quoteTimer=0, runTime=0, floorMood=0, reverseUntil=0;
 let best=Number(localStorage.getItem('floorAliveBest')||0);
 bestEl.textContent=best+' m';
@@ -150,8 +165,12 @@ function say(line){
   dialogueEl.textContent=line;
   dialogueEl.style.opacity='1';
 }
-function begin(){
+function begin(mode='solo'){
+  gameMode=mode; p1Alive=true; p2Alive=true; p2Lane=1; p2VelocityY=0; p2Grounded=true;
+  player2.visible=mode==='versus'; p1Tag.classList.toggle('hidden',mode!=='versus'); p2Tag.classList.toggle('hidden',mode!=='versus');
   runDistance=0; speed=17; targetLane=1; velocityY=0; grounded=true;
+  nearMisses=0; combo=0; floorEventTimer=7; floorEvent='';
+  runs++; localStorage.setItem('floorAliveRuns',String(runs));
   runTime=0; quoteTimer=3; floorMood=0; reverseUntil=0;
   player.position.set(0,0,0);
   rows.forEach((row,i)=>{row.group.position.z=-i*rowSpacing-2;configureRow(row,i<3);});
@@ -166,31 +185,43 @@ function endGame(reason){
   state='over';
   const score=Math.floor(runDistance);
   if(score>best){best=score;localStorage.setItem('floorAliveBest',String(best));bestEl.textContent=best+' m';}
+  localStorage.setItem('floorAliveLaneMemory',JSON.stringify(laneMemory));
+  jumpMemory+=Math.max(0,Math.round(runTime/8));localStorage.setItem('floorAliveJumpMemory',String(jumpMemory));
   resultDistance.textContent=score+' m';
-  finalLine.textContent=reason || gameOverQuotes[Math.floor(Math.random()*gameOverQuotes.length)];
+  finalLine.textContent=(gameMode==='versus'?(p1Alive?'P1の勝利！':'P2の勝利！')+'　':'')+(reason || gameOverQuotes[Math.floor(Math.random()*gameOverQuotes.length)]);
   gameOverScreen.classList.remove('hidden');
   say('「また挑戦してもいいよ。勝てるとは言ってないけど。」');
 }
-function moveLane(direction){
+function moveLane(direction,playerNo=1){
   if(state!=='playing') return;
   const reversed=performance.now()<reverseUntil;
-  targetLane=THREE.MathUtils.clamp(targetLane+(reversed?-direction:direction),0,2);
+  const d=reversed?-direction:direction;
+  if(playerNo===2){if(p2Alive)p2Lane=THREE.MathUtils.clamp(p2Lane+d,0,2);}
+  else if(p1Alive)targetLane=THREE.MathUtils.clamp(targetLane+d,0,2);
 }
-function jump(){
-  if(state==='playing'&&grounded){velocityY=10.5;grounded=false;}
+function jump(playerNo=1){
+  if(state!=='playing') return;
+  if(playerNo===2&&p2Alive&&p2Grounded){p2VelocityY=10.5;p2Grounded=false;}
+  else if(playerNo===1&&p1Alive&&grounded){velocityY=10.5;grounded=false;}
 }
 function onKey(e){
   if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','d','A','D','w','W'].includes(e.key)) e.preventDefault();
-  if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a') moveLane(-1);
-  if(e.key==='ArrowRight'||e.key.toLowerCase()==='d') moveLane(1);
-  if(e.key==='ArrowUp'||e.key===' '||e.key.toLowerCase()==='w') jump();
+  if(gameMode==='versus'){
+    if(e.key==='ArrowLeft')moveLane(-1,2); if(e.key==='ArrowRight')moveLane(1,2); if(e.key==='ArrowUp'||e.key===' ')jump(2);
+    if(e.key.toLowerCase()==='a')moveLane(-1,1); if(e.key.toLowerCase()==='d')moveLane(1,1); if(e.key.toLowerCase()==='w')jump(1);
+  }else{
+    if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')moveLane(-1);
+    if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')moveLane(1);
+    if(e.key==='ArrowUp'||e.key===' '||e.key.toLowerCase()==='w')jump();
+  }
 }
 addEventListener('keydown',onKey);
 document.querySelector('#left-button').addEventListener('pointerdown',()=>moveLane(-1));
 document.querySelector('#right-button').addEventListener('pointerdown',()=>moveLane(1));
 document.querySelector('#jump-button').addEventListener('pointerdown',jump);
-startButton.addEventListener('click',begin);
-retryButton.addEventListener('click',begin);
+startButton.addEventListener('click',()=>begin('solo'));
+versusButton.addEventListener('click',()=>begin('versus'));
+retryButton.addEventListener('click',()=>begin(gameMode));
 
 function update(dt){
   if(state==='playing'){
@@ -199,6 +230,8 @@ function update(dt){
     runDistance+=speed*dt*.72;
     distanceEl.textContent=Math.floor(runDistance)+' m';
     player.position.x=THREE.MathUtils.damp(player.position.x,laneX[targetLane],12,dt);
+    if(p1Alive)laneMemory[targetLane]++;
+    if(gameMode==='versus'&&p2Alive){player2.position.x=THREE.MathUtils.damp(player2.position.x,laneX[p2Lane],12,dt);p2VelocityY-=25*dt;player2.position.y+=p2VelocityY*dt;if(player2.position.y<=0){player2.position.y=0;p2VelocityY=0;p2Grounded=true;}laneMemory[p2Lane]++;}
     velocityY-=25*dt;
     player.position.y+=velocityY*dt;
     if(player.position.y<=0){player.position.y=0;velocityY=0;grounded=true;}
@@ -209,14 +242,23 @@ function update(dt){
         row.group.position.z-=rows.length*rowSpacing;
         configureRow(row);
       }
-      if(Math.abs(row.group.position.z)<.72){
-        const lane=targetLane;
-        const tilePresent=row.tiles[lane*2].visible;
-        if(!tilePresent && player.position.y<.55){endGame('「そこ、床がないって言ったっけ？」');}
-        if(row.obstacles[lane].visible && player.position.y<1.05){endGame('「正面から来るとは思わなかった？」');}
+      const checkRunner=(lane,y,alive)=>{if(!alive||Math.abs(row.group.position.z)<.72===false)return null; if(!row.tiles[lane*2].visible&&y<.55)return '「そこ、床がないって言ったっけ？」';if(row.obstacles[lane].visible&&y<1.05)return '「正面から来るとは思わなかった？」';return null;};
+      const hit1=checkRunner(targetLane,player.position.y,p1Alive);
+      if(hit1){p1Alive=false;combo=0;if(gameMode==='solo')endGame(hit1);}
+      if(gameMode==='versus'){
+        const hit2=checkRunner(p2Lane,player2.position.y,p2Alive);
+        if(hit2)p2Alive=false;
+        if(!p1Alive&&!p2Alive)endGame('床「二人とも、仲良く転んだね。」');
+        else if(!p1Alive||!p2Alive){say(!p1Alive?'「P1脱落。P2、調子に乗らないでね。」':'「P2脱落。P1、まだ油断しないで。」');}
       }
     });
     sideLights.forEach(post=>{post.position.z+=speed*dt;if(post.position.z>9)post.position.z-=110;});
+    floorEventTimer-=dt;
+    if(floorEventTimer<=0){
+      const events=['「この先、床の機嫌が悪いです。」','「さっき安全だった場所、まだ安全だと思う？」','「ちょっとだけルールを変えました。」'];
+      floorEvent=events[Math.floor(Math.random()*events.length)];say(floorEvent);floorEventTimer=12+Math.random()*9;
+      if(runTime>12&&Math.random()<.35){reverseUntil=performance.now()+1500;say('「左右、ちょっと借りるね。」');}
+    }
     quoteTimer-=dt;
     if(quoteTimer<=0){
       say(quotes[Math.floor(Math.random()*quotes.length)]);
@@ -227,10 +269,13 @@ function update(dt){
       }
     }
     floorMood=Math.min(100,floorMood+dt*1.2);
+    if(gameMode==='versus'){p1Tag.textContent=p1Alive?'P1':'P1 OUT';p2Tag.textContent=p2Alive?'P2':'P2 OUT';}
+    if(runDistance>0&&Math.floor(runDistance)%100===0&&Math.floor(runDistance)!==Math.floor(runDistance-speed*dt*.72))say('「'+Math.floor(runDistance)+'m。まだ帰らないの？」');
   }
   camera.position.x=THREE.MathUtils.damp(camera.position.x,player.position.x*.18,2.5,dt);
   camera.lookAt(player.position.x*.12,.15,-12);
   body.rotation.x=grounded?Math.sin(runTime*speed*.55)*.06:0;
+  p2Body.rotation.x=p2Grounded?Math.sin(runTime*speed*.55)*.06:0;
   head.rotation.y=Math.sin(runTime*2)*.06;
 }
 
