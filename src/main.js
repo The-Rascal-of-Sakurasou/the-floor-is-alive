@@ -242,11 +242,11 @@ function update(dt){
         row.group.position.z-=rows.length*rowSpacing;
         configureRow(row);
       }
-      const checkRunner=(lane,y,alive)=>{if(!alive||Math.abs(row.group.position.z)<.72===false)return null; if(!row.tiles[lane*2].visible&&y<.55)return '「そこ、床がないって言ったっけ？」';if(row.obstacles[lane].visible&&y<1.05)return '「正面から来るとは思わなかった？」';return null;};
-      const hit1=checkRunner(targetLane,player.position.y,p1Alive);
+      const checkRunner=(lane,y,alive,offset=0)=>{if(!alive||Math.abs(row.group.position.z-offset)>=.72)return null; if(!row.tiles[lane*2].visible&&y<.55)return '「そこ、床がないって言ったっけ？」';if(row.obstacles[lane].visible&&y<1.05)return '「正面から来るとは思わなかった？」';return null;};
+      const hit1=checkRunner(targetLane,player.position.y,p1Alive,0);
       if(hit1){p1Alive=false;combo=0;if(gameMode==='solo')endGame(hit1);}
       if(gameMode==='versus'){
-        const hit2=checkRunner(p2Lane,player2.position.y,p2Alive);
+        const hit2=checkRunner(p2Lane,player2.position.y,p2Alive,1.35);
         if(hit2)p2Alive=false;
         if(!p1Alive&&!p2Alive)endGame('床「二人とも、仲良く転んだね。」');
         else if(!p1Alive||!p2Alive){say(!p1Alive?'「P1脱落。P2、調子に乗らないでね。」':'「P2脱落。P1、まだ油断しないで。」');}
