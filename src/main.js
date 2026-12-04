@@ -126,7 +126,7 @@ for(let i=0;i<24;i++){
  g.position.set(i%2===0?-5.2:5.2,0,-Math.floor(i/2)*10-4);scene.add(g);scenery.push(g);
 }
 function hud(){
- distanceEl.textContent=Math.floor(runDistance)+' m';scoreEl.textContent=score.toLocaleString();
+ distanceEl.textContent=Math.floor(runDistance)+' m';scoreEl.textContent=Math.floor(score).toLocaleString();
  heartsEl.textContent='♥ '.repeat(lives).trim()||'—';coinsEl.textContent=coins;comboEl.textContent='x'+combo;
 }
 function resetRun(){
@@ -150,7 +150,7 @@ function finish(reason){
  totalCoins+=coins;localStorage.setItem('floorAliveCoins',String(totalCoins));
  const missionWon=runDistance>=dailyTarget;
  if(missionWon&&!dailyDone){dailyDone=true;localStorage.setItem(dailyKey,'done');dailyGoalEl.textContent='本日の目標：'+dailyTarget+'m 到達　✓ 達成済み';}
- $('#result-distance').textContent=meters+' m';$('#result-score').textContent=score.toLocaleString();
+ $('#result-distance').textContent=meters+' m';$('#result-score').textContent=Math.floor(score).toLocaleString();
  $('#result-coins').textContent=coins;$('#result-combo').textContent=bestCombo;
  $('#mission-result').textContent=missionWon?'本日の目標達成！ 床は少し悔しそうだ。': '本日の目標：'+dailyTarget+'m（あと'+Math.max(0,dailyTarget-meters)+'m）';
  $('#floor-final-line').textContent=reason||['「床の勝ち。異論は認めません。」','「今の、床のせいにしていいよ。」','「また来てね。次はもっと本気出す。」','「その記録、覚えておくから。」'][Math.floor(Math.random()*4)];
@@ -215,7 +215,7 @@ function processRow(row){
 function update(dt){
  if(state==='playing'){
   runTime+=dt;laneRun[targetLane]+=dt;speed=Math.min(28,16.5+runTime*.19+Math.max(0,runDistance-300)*.002);
-  runDistance+=speed*dt*.72;score+=Math.floor(speed*dt*.72);
+  runDistance+=speed*dt*.72;score+=speed*dt*.72;
   if(invulnerable>0){invulnerable=Math.max(0,invulnerable-dt);player.visible=Math.floor(invulnerable*12)%2===0;}
   else player.visible=true;
   player.position.x=THREE.MathUtils.damp(player.position.x,laneX[targetLane],13,dt);
